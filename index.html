@@ -1,0 +1,346 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <title>Re-Brew — Small rituals. Less waste.</title>
+  <meta name="description" content="Everyday objects made with spent coffee grounds. Shop the collection, track Grounds wallet rewards, and return used items to recycle." />
+  <meta name="theme-color" content="#F5F2EA" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="default" />
+  <meta name="apple-mobile-web-app-title" content="Re-Brew" />
+  <link rel="manifest" href="manifest.webmanifest" />
+  <link rel="apple-touch-icon" href="assets/apple-touch-icon.png" />
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%2324382C' stroke-width='2'%3E%3Ccircle cx='12' cy='12' r='9'/%3E%3Cpath d='M16.8 6.8C13.5 9.8 10.5 14.2 7.2 17.2'/%3E%3C/svg%3E" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;1,6..72,400&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <div class="app-shell" id="appShell">
+    <!-- Top Header -->
+    <header class="top-header" id="topHeader">
+      <div id="headerLeft">
+        <a href="#home" class="brand-mark" id="brandLink" aria-label="Re-Brew Home">
+          <svg class="brand-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <circle cx="12" cy="12" r="9" />
+            <path d="M16.8 6.8C13.5 9.8 10.5 14.2 7.2 17.2" />
+            <path d="M12.5 11.5c-.5.5-1 .9-1.5 1.3" />
+          </svg>
+          <span class="brand-name">Re-Brew</span>
+        </a>
+      </div>
+
+      <button type="button" class="bag-btn" id="openBagBtn" aria-label="Open shopping bag">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <path d="M6 8h12l1 12H5L6 8Z" />
+          <path d="M9 8V6a3 3 0 0 1 6 0v2" />
+        </svg>
+        <span class="bag-badge hidden" id="bagBadge">0</span>
+      </button>
+    </header>
+
+    <!-- Main scrollable view -->
+    <main class="screen-scroll" id="screenScroll">
+      <!-- HOME SCREEN -->
+      <section class="screen active" id="screen-home" aria-label="Home">
+        <div class="home-intro">
+          <p class="eyebrow">CHÀO BẠN &nbsp;/&nbsp; HELLO THERE</p>
+          <h1 class="hero-title">Small rituals.<br />Less waste.</h1>
+        </div>
+
+        <article class="dark-card hero-card">
+          <p class="eyebrow eyebrow-light">THE COFFEE GROUNDS COLLECTION</p>
+          <h2 class="dark-card-serif">Made for every day.</h2>
+          <div class="hero-media">
+            <img src="assets/hero-collection.jpg" alt="Two Re-Brew reusable coffee grounds tumblers in Cacao and Olive" />
+          </div>
+          <button type="button" class="btn-sage" id="shopCollectionBtn">
+            <span>Shop the collection</span>
+            <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M5 12h14" />
+              <path d="m13 6 6 6-6 6" />
+            </svg>
+          </button>
+        </article>
+
+        <section aria-label="Favorite product">
+          <h2 class="section-heading">A Re-Brew favorite</h2>
+          <button type="button" class="favorite-card" id="favoriteProductBtn" data-product-id="loop-cup">
+            <div class="favorite-thumb">
+              <img src="assets/loop-cup-cacao.jpg" alt="Re-Brew Loop Cup" />
+            </div>
+            <div class="favorite-info">
+              <div class="favorite-title">Re-Brew Loop Cup</div>
+              <div class="favorite-meta">320 ml &middot; 249.000 &#x20AB;</div>
+            </div>
+            <svg class="favorite-arrow" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M5 12h14" />
+              <path d="m13 6 6 6-6 6" />
+            </svg>
+          </button>
+        </section>
+      </section>
+
+      <!-- SHOP SCREEN -->
+      <section class="screen" id="screen-shop" aria-label="Shop">
+        <div class="shop-intro">
+          <p class="eyebrow">THE COLLECTION</p>
+          <h1 class="page-title">Shop Re-Brew</h1>
+          <p class="page-subtitle">Everyday objects made with spent coffee grounds.</p>
+        </div>
+
+        <div class="shop-meta-row">
+          <h2 class="section-heading">All products</h2>
+          <span class="count-pill" id="productCountPill">4 PRODUCTS</span>
+        </div>
+
+        <div class="product-grid" id="productGrid"></div>
+      </section>
+
+      <!-- WALLET SCREEN -->
+      <section class="screen" id="screen-wallet" aria-label="Wallet">
+        <div class="wallet-intro">
+          <p class="eyebrow">RE-BREW REWARDS</p>
+          <h1 class="page-title">Grounds wallet</h1>
+        </div>
+
+        <article class="dark-card points-card">
+          <div class="points-top-row">
+            <span class="eyebrow eyebrow-light">AVAILABLE POINTS</span>
+            <svg class="points-bean" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <circle cx="12" cy="12" r="9" />
+              <path d="M16.8 6.8C13.5 9.8 10.5 14.2 7.2 17.2" />
+            </svg>
+          </div>
+          <div class="points-value" id="walletPoints">240 pts</div>
+          <p class="points-caption" id="walletCaption">60 points to a 30.000 &#x20AB; reward.</p>
+          <div class="progress-track" role="progressbar" aria-valuemin="0" aria-valuemax="300" aria-valuenow="240" id="walletProgressTrack">
+            <div class="progress-fill" id="walletProgressFill" style="width: 80%;"></div>
+          </div>
+          <div class="redeem-bar" id="redeemBar" style="display: none;">
+            <span class="redeem-note" id="redeemNote">Reward ready to claim!</span>
+            <button type="button" class="btn-redeem" id="redeemBtn">Redeem 300 pts</button>
+          </div>
+        </article>
+
+        <button type="button" class="info-banner" id="walletToRecycleBtn">
+          <span class="info-icon-box" aria-hidden="true">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M17 2l4 4-4 4" />
+              <path d="M3 11v-1a4 4 0 0 1 4-4h14" />
+              <path d="M7 22l-4-4 4-4" />
+              <path d="M21 13v1a4 4 0 0 1-4 4H3" />
+            </svg>
+          </span>
+          <span class="info-text">
+            <span class="info-title" style="display:block;">Earn points by returning items</span>
+            <span class="info-subtitle" style="display:block;">See what you can bring back.</span>
+          </span>
+        </button>
+
+        <section class="section-block" aria-label="Recent activity">
+          <h2 class="section-heading">Recent activity</h2>
+          <div class="list-card" id="activityList"></div>
+          <div class="center-note">
+            <button type="button" class="reset-link" id="resetDemoBtn">Reset demo data</button>
+          </div>
+        </section>
+      </section>
+
+      <!-- RECYCLE SCREEN -->
+      <section class="screen" id="screen-recycle" aria-label="Recycle">
+        <article class="dark-card recycle-card">
+          <div class="recycle-top-row">
+            <span class="eyebrow eyebrow-light">THE RE-BREW LOOP</span>
+            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" style="color: rgba(230,236,224,0.85);" aria-hidden="true">
+              <path d="M17 2l4 4-4 4" />
+              <path d="M3 11v-1a4 4 0 0 1 4-4h14" />
+              <path d="M7 22l-4-4 4-4" />
+              <path d="M21 13v1a4 4 0 0 1-4 4H3" />
+            </svg>
+          </div>
+          <h1 class="dark-card-serif" style="font-size: 32px; margin-top: 10px;">Return &amp; Recycle</h1>
+          <p class="recycle-desc">Bring back used Re-Brew products so their materials can be used again.</p>
+          <span class="recycle-pill">+100 POINTS PER ELIGIBLE RETURN</span>
+        </article>
+
+        <section class="section-block" aria-label="How it works">
+          <h2 class="section-heading">How it works</h2>
+          <div class="list-card">
+            <div class="step-row">
+              <span class="step-badge">1</span>
+              <div>
+                <div class="step-title">Clean your item</div>
+                <div class="step-desc">Rinse and dry your used Re-Brew product.</div>
+              </div>
+            </div>
+            <div class="step-row">
+              <span class="step-badge">2</span>
+              <div>
+                <div class="step-title">Drop it off</div>
+                <div class="step-desc">Bring it to a participating Re-Brew partner.</div>
+              </div>
+            </div>
+            <div class="step-row">
+              <span class="step-badge">3</span>
+              <div>
+                <div class="step-title">Collect your points</div>
+                <div class="step-desc">Show your wallet when you hand it over.</div>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <div style="margin-top: 16px;">
+          <button type="button" class="info-banner" id="openDropoffBtn">
+            <span class="info-icon-box" aria-hidden="true">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M12 21s-6-5.2-6-10a6 6 0 1 1 12 0c0 4.8-6 10-6 10Z" />
+                <circle cx="12" cy="11" r="2.2" />
+              </svg>
+            </span>
+            <span class="info-text">
+              <span class="info-title" style="display:block;">Sample drop-off: Re-Brew Studio</span>
+              <span class="info-subtitle" style="display:block;">Phường Bến Thành, TP. Hồ Chí Minh</span>
+            </span>
+          </button>
+        </div>
+
+        <div class="recycle-actions">
+          <button type="button" class="btn-sage-soft" id="viewRewardsBtn">
+            <span>View my rewards</span>
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <rect x="3" y="6" width="18" height="13" rx="2" />
+              <path d="M16 12.5h5" />
+              <path d="M3 10h18" />
+            </svg>
+          </button>
+          <button type="button" class="recycle-sim-link" id="simulateReturnQuickBtn">
+            Simulate a drop-off return (+100 pts)
+          </button>
+        </div>
+      </section>
+    </main>
+
+    <!-- Bottom Navigation -->
+    <nav class="bottom-nav" aria-label="Primary navigation">
+      <button type="button" class="nav-item active" data-tab="home" id="nav-home">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <path d="M3 10.5L12 3l9 7.5" />
+          <path d="M5 9.5V20h14V9.5" />
+          <path d="M9.5 20v-6h5v6" />
+        </svg>
+        <span>Home</span>
+      </button>
+      <button type="button" class="nav-item" data-tab="shop" id="nav-shop">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <path d="M6 8h12l1 12H5L6 8Z" />
+          <path d="M9 8V6a3 3 0 0 1 6 0v2" />
+        </svg>
+        <span>Shop</span>
+      </button>
+      <button type="button" class="nav-item" data-tab="wallet" id="nav-wallet">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <rect x="3" y="6" width="18" height="13" rx="2" />
+          <path d="M16 12.5h5" />
+          <path d="M3 10h18" />
+        </svg>
+        <span>Wallet</span>
+      </button>
+      <button type="button" class="nav-item" data-tab="recycle" id="nav-recycle">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <path d="M17 2l4 4-4 4" />
+          <path d="M3 11v-1a4 4 0 0 1 4-4h14" />
+          <path d="M7 22l-4-4 4-4" />
+          <path d="M21 13v1a4 4 0 0 1-4 4H3" />
+        </svg>
+        <span>Recycle</span>
+      </button>
+    </nav>
+  </div>
+
+  <!-- Product Detail Bottom Sheet -->
+  <div class="sheet-backdrop" id="productSheet" role="dialog" aria-modal="true" aria-labelledby="productSheetTitle">
+    <div class="sheet-panel">
+      <div class="sheet-handle"></div>
+      <div class="sheet-header">
+        <span class="sheet-title" id="productSheetTitle">Product details</span>
+        <button type="button" class="icon-close-btn" data-close-sheet="productSheet" aria-label="Close">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M18 6 6 18M6 6l12 12"/></svg>
+        </button>
+      </div>
+      <div class="sheet-body" id="productSheetBody"></div>
+    </div>
+  </div>
+
+  <!-- Shopping Bag Drawer -->
+  <div class="sheet-backdrop" id="bagSheet" role="dialog" aria-modal="true" aria-labelledby="bagSheetTitle">
+    <div class="sheet-panel">
+      <div class="sheet-handle"></div>
+      <div class="sheet-header">
+        <span class="sheet-title" id="bagSheetTitle">Your bag</span>
+        <button type="button" class="icon-close-btn" data-close-sheet="bagSheet" aria-label="Close">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M18 6 6 18M6 6l12 12"/></svg>
+        </button>
+      </div>
+      <div class="sheet-body" id="bagSheetBody"></div>
+    </div>
+  </div>
+
+  <!-- Drop-off & Wallet QR Sheet -->
+  <div class="sheet-backdrop" id="dropoffSheet" role="dialog" aria-modal="true" aria-labelledby="dropoffSheetTitle">
+    <div class="sheet-panel">
+      <div class="sheet-handle"></div>
+      <div class="sheet-header">
+        <span class="sheet-title" id="dropoffSheetTitle">Re-Brew Studio</span>
+        <button type="button" class="icon-close-btn" data-close-sheet="dropoffSheet" aria-label="Close">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M18 6 6 18M6 6l12 12"/></svg>
+        </button>
+      </div>
+      <div class="sheet-body">
+        <div class="qr-card">
+          <div class="qr-code-box" aria-label="Member Wallet QR Code">
+            <svg width="124" height="124" viewBox="0 0 21 21" fill="#1F2E24" shape-rendering="crispEdges">
+              <rect x="0" y="0" width="7" height="7"/><rect x="1" y="1" width="5" height="5" fill="#fff"/><rect x="2" y="2" width="3" height="3"/>
+              <rect x="14" y="0" width="7" height="7"/><rect x="15" y="1" width="5" height="5" fill="#fff"/><rect x="16" y="2" width="3" height="3"/>
+              <rect x="0" y="14" width="7" height="7"/><rect x="1" y="15" width="5" height="5" fill="#fff"/><rect x="2" y="16" width="3" height="3"/>
+              <rect x="8" y="0" width="2" height="1"/><rect x="11" y="0" width="2" height="2"/><rect x="9" y="2" width="1" height="2"/>
+              <rect x="11" y="3" width="2" height="1"/><rect x="8" y="5" width="3" height="1"/><rect x="12" y="5" width="1" height="2"/>
+              <rect x="0" y="8" width="2" height="1"/><rect x="3" y="8" width="2" height="2"/><rect x="6" y="8" width="2" height="1"/>
+              <rect x="9" y="8" width="3" height="3"/><rect x="10" y="9" width="1" height="1" fill="#fff"/>
+              <rect x="13" y="8" width="2" height="1"/><rect x="16" y="8" width="2" height="2"/><rect x="19" y="8" width="2" height="1"/>
+              <rect x="1" y="10" width="1" height="2"/><rect x="4" y="11" width="3" height="1"/><rect x="8" y="12" width="2" height="2"/>
+              <rect x="12" y="11" width="2" height="2"/><rect x="15" y="11" width="1" height="2"/><rect x="18" y="11" width="2" height="2"/>
+              <rect x="8" y="15" width="1" height="2"/><rect x="10" y="15" width="3" height="1"/><rect x="14" y="14" width="2" height="2"/>
+              <rect x="17" y="14" width="2" height="1"/><rect x="20" y="14" width="1" height="3"/><rect x="9" y="18" width="2" height="2"/>
+              <rect x="12" y="17" width="3" height="2"/><rect x="16" y="17" width="2" height="2"/><rect x="19" y="18" width="2" height="3"/>
+              <rect x="8" y="20" width="1" height="1"/><rect x="11" y="20" width="2" height="1"/><rect x="15" y="20" width="2" height="1"/>
+            </svg>
+          </div>
+          <div class="qr-id">MEMBER ID &middot; RB-2408</div>
+          <p style="font-size: 12.5px; color: var(--ink-muted); margin-top: 4px;">Show this pass at drop-off to collect +100 pts.</p>
+        </div>
+
+        <div class="studio-meta">
+          <strong>Re-Brew Studio &mdash; Ben Thanh</strong>
+          <span>Phường Bến Thành, Quận 1, TP. Hồ Chí Minh</span>
+          <span>Open daily &middot; 08:00 &ndash; 20:00</span>
+          <span>Accepts: Loop Cups, Coasters, Planters &amp; Soap Trays</span>
+        </div>
+
+        <button type="button" class="btn-forest" id="confirmSimReturnBtn">
+          Simulate eligible return (+100 pts)
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Toast -->
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <script src="app.js"></script>
+</body>
+</html>
